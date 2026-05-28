@@ -7,7 +7,6 @@ export function setupVoteManager(client: Client) {
     client.on('messageReactionAdd', async (reaction: MessageReaction | PartialMessageReaction, user: User | PartialUser) => {
         if (user.bot) return;
 
-        // Загрузка данных, если это частичные объекты
         if (reaction.partial) await reaction.fetch().catch(() => {});
         if (user.partial) await user.fetch().catch(() => {});
 
@@ -22,7 +21,6 @@ export function setupVoteManager(client: Client) {
         const message = reaction.message;
         const group = isTime ? TIME_EMOJIS : WEATHER_EMOJIS;
 
-        // Удаляем все другие реакции этого пользователя в данной категории
         for (const em of group) {
             if (em !== emoji) {
                 const existingReaction = message.reactions.cache.get(em);
